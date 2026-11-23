@@ -201,7 +201,7 @@ export default function LessonsAdmin({ onReps }: { onReps?: (n: number) => void 
             <div className="row">
               {row ? <><button className="mini" onClick={() => open(row.id)}>✏️ Sửa bài</button><a className="btn mini" href={`/?preview=${encodeURIComponent(String(row.id))}${r.step !== null && r.step !== undefined ? `&step=${r.step}` : ""}`}>👀 Xem đúng chỗ lỗi (bước {(r.step ?? 0) + 1})</a>
                 {row.status === "published" ? <button className="mini danger" onClick={() => setStatus(row.id, "hidden")}>🙈 Ẩn bài</button> : <span className="tag">{ST[row.status]?.[0]}</span>}</>
-                : <span className="muted small">{r.lesson ? "Bài AI soạn riêng cho người học (không có trong kho)" : "Bài không có trong kho"}</span>}
+                : <span className="muted small">{r.lesson ? "Bài AI soạn riêng cho người học (không có trong kho)" : r.step === null || r.step === undefined ? "Câu trong bài kiểm tra / ôn tập (tạo tự động từ các bài đã học)" : "Bài không có trong kho"}</span>}
               <button className="mini primary" onClick={() => repAct(r.id, "done")}>✓ Đã xử lý</button><button className="mini danger" onClick={() => repAct(r.id, "delete")}>🗑️</button></div>
           </div>; })}
         {repOpen && (reps || []).length > 5 && <div className="pager"><button className="mini" disabled={repPg === 0} onClick={() => setRepPg(repPg - 1)}>‹ Trước</button><span className="small">Trang {repPg + 1}/{Math.ceil((reps || []).length / 5)}</span><button className="mini" disabled={(repPg + 1) * 5 >= (reps || []).length} onClick={() => setRepPg(repPg + 1)}>Sau ›</button></div>}
